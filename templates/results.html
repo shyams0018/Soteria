@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>Scan results for {{ target }} ({{ scan_type }})</h2>
+  <p><small>Completed at {{ timestamp }}</small></p>
+
+  {% if not hosts %}
+    <p>No hosts found — try scanning a single IP or a different range. Ensure your device is connected to the same LAN.</p>
+  {% endif %}
+
+  {% for h in hosts %}
+    <div class="host-card">
+      <h3>{{ h.hostname or h.ip }} <span class="muted">({{ h.ip }})</span></h3>
+      {% if h.os %}
+        <div class="os">OS guess: {{ h.os }}</div>
+      {% endif %}
+      <table class="ports">
+        <thead><tr><th>Port</th><th>Service</th><th>State</th><th>Risk / Explanation</th><th>Fix</th></tr></thead>
+        <tbody>
+          {% for p in h.ports %}
+            <tr>
+              <td>{{ p.port }}</td>
+              <td>{{ p.service or 'unknown' }} {% if p.product %} — {{ p.product }} {{ p.version }}{% endif %}</td>
+              <td>{{ p.state }}</td>
+              <td>{{ p.explanation }}</td>
+              <td>{{ p.remediation }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% endfor %}
+
+  <p><a href="{{ url_for('index') }}">Run another scan</a></p>
+{% endblock %}

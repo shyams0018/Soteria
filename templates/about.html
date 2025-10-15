@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>About Soteria</h2>
+  <p>Soteria is a lightweight, local-first helper for basic home LAN security checks. It is purposely limited in scope to avoid complexity and help beginners understand results in plain English.</p>
+
+  <h3>Goals</h3>
+  <ul>
+    <li>Run locally (no cloud uploads).</li>
+    <li>Use existing tools (nmap) to detect open ports/services.</li>
+    <li>Translate technical output into simple remediation steps.</li>
+    <li>Be open-source and easy to install.</li>
+  </ul>
+
+  <h3>Contribute</h3>
+  <p>See README. Add more service mappings in <code>app.py</code> (VULN_DB) and improve parsing or UX.</p>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>Quick scan your local network</h2>
+
+  <form method="post" class="scan-form">
+    <label>Target (IP / CIDR / hostname)
+      <input name="target" type="text" placeholder="e.g., 192.168.1.0/24 or 192.168.1.5" required>
+    </label>
+
+    <label>Scan type
+      <select name="scan_type">
+        <option value="quick" selected>Quick (fast, basic)</option>
+        <option value="top-ports">Top ports (service detection)</option>
+        <option value="intense">Intense (OS & versions) — longer</option>
+        <option value="tcp-connect">TCP Connect (doesn't require root)</option>
+      </select>
+    </label>
+
+    <p class="hint">Soteria runs scans locally using <strong>nmap</strong>. Install nmap first. Some scan types need root for best results.</p>
+
+    <button type="submit">Start scan</button>
+  </form>
+
+  <section class="help">
+    <h3>How to interpret results</h3>
+    <p>Soteria will show each device found, open ports, a plain-language explanation of risk for each service, and concrete remediation steps.</p>
+    <p>Example quick fixes: enable HTTPS, disable Telnet, restrict RDP to VPN, update your NAS firmware, etc.</p>
+  </section>
+{% endblock %}
